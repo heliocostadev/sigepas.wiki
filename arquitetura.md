@@ -10,11 +10,12 @@
 | Back-end | Node 24, TypeScript, NestJS 12 | [0002](0002-back-end-em-nestjs) |
 | Banco | PostgreSQL 16, com Prisma 7 (esquema e migrações versionadas) | [0003](0003-postgresql-com-prisma) |
 | Regras do setor | TypeScript puro, sem framework e sem banco, em `backend/src/regras/` | |
-| Login | Sessão no servidor, cookie `__Host-` HttpOnly, senha com scrypt, papéis gestor e operador | [0007](0007-dois-papeis-gestor-e-operador), [0015](0015-login-e-sessao-no-servidor) |
+| Login | Sessão no servidor, cookie `__Host-` HttpOnly, senha com scrypt, papéis gestor e operador | [0007](0007-dois-papeis-gestor-e-operador), [0015](0015-login-e-sessao-no-servidor), [0019](0019-toda-a-logistica-e-de-quem-trabalha-no-setor) |
 | Tempo real | Server-Sent Events: as telas abertas recarregam o dia que outra pessoa mudou | [0016](0016-porte-das-telas-e-tempo-real) |
-| Testes | Vitest nos dois lados, Supertest na API com banco real, jsdom nas telas | [0005](0005-testes-com-vitest) |
+| Testes | Vitest nos dois lados, Supertest na API com banco real, jsdom nas telas. Sem teste de ponta a ponta | [0005](0005-testes-com-vitest), [0020](0020-o-que-as-adrs-aceitas-previam-e-ainda-nao-esta-no-ar) |
 | Empacotamento | Docker Compose: Caddy, Nginx, API, migração, PostgreSQL, Prometheus e Grafana | [0006](0006-hospedagem-na-aws-com-terraform) |
 | Hospedagem | AWS EC2, infraestrutura em Terraform, deploy pelo Systems Manager, sem SSH | [0006](0006-hospedagem-na-aws-com-terraform), [0014](0014-regiao-maquina-e-https-do-deploy) |
+| Métricas | O Prometheus coleta `sigepas_requisicoes_http_total` da API. O Grafana consulta, sem painel versionado | [0013](0013-estrutura-e-versoes-do-esqueleto) |
 
 ## Diagramas C4
 
@@ -36,10 +37,12 @@ O nível 4 (código) não foi desenhado. Para esse nível, o próprio código e 
 | Pasta | O que tem |
 |---|---|
 | `backend/src/<assunto>/` | Um controlador e um serviço por assunto: `importacao`, `operacao`, `escala`, `cadastros`, `autenticacao` |
-| `backend/src/regras/` | Regras puras do setor, testadas sem banco |
+| `backend/src/regras/` | Regras puras do setor, testadas sem banco. São as regras que a API usa |
 | `backend/src/tempo-real/` | Canal de eventos para as telas |
+| `backend/src/comandos/` | Comando `criar-conta`, que cria as contas fora das telas |
 | `backend/prisma/` | `schema.prisma` e as migrações versionadas |
 | `frontend/src/PaginaInicial.tsx` | Tela de entrada em React |
 | `frontend/src/sistema/telas/` | As seis telas trazidas, uma por arquivo |
 | `frontend/src/sistema/servidor.js` | Tabela de rotas: cada função antiga do Apps Script aponta para uma rota da API |
 | `infraestrutura/` | Terraform da AWS e o Compose de produção |
+| `src/dominio/` | Versão anterior das regras de importação, com testes. A API não usa esta pasta |

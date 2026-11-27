@@ -20,6 +20,9 @@
 - [0014-regiao-maquina-e-https-do-deploy](0014-regiao-maquina-e-https-do-deploy)
 - [0015-login-e-sessao-no-servidor](0015-login-e-sessao-no-servidor)
 - [0016-porte-das-telas-e-tempo-real](0016-porte-das-telas-e-tempo-real)
+- [0018-terceiro-fluxo-e-a-confirmacao-do-paciente](0018-terceiro-fluxo-e-a-confirmacao-do-paciente)
+- [0019-toda-a-logistica-e-de-quem-trabalha-no-setor](0019-toda-a-logistica-e-de-quem-trabalha-no-setor)
+- [0020-o-que-as-adrs-aceitas-previam-e-ainda-nao-esta-no-ar](0020-o-que-as-adrs-aceitas-previam-e-ainda-nao-esta-no-ar)
 
 **[app](app)**
 
