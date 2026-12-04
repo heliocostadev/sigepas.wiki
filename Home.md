@@ -12,6 +12,7 @@ O sistema está no ar em https://sigepas.duckdns.org, na versão
 
 | Pasta | O que tem |
 |---|---|
+| [`rfc/`](rfc) | O RFC do projeto, versão 2.0, que descreve o sistema publicado na v1.0.0 |
 | [`produto/`](produto) | O problema, os três fluxos, os papéis, o glossário do setor |
 | [`arquitetura/`](arquitetura) | Visão geral, diagramas C4 e a organização em módulos |
 | [`adr/`](adr) | Cada decisão de arquitetura, com o porquê e a alternativa descartada |
@@ -28,6 +29,7 @@ O sistema está no ar em https://sigepas.duckdns.org, na versão
 
 | Exigência (playbook, linha Web Apps) | Onde |
 |---|---|
+| RFC com o fluxo principal | [`rfc/README.md`](rfc) |
 | Três fluxos de negócio | [`produto/README.md`](produto). Spec aprovada do fluxo 1 em [`../specs/001-importacao-fila/`](https://github.com/heliocostadev/sigepas/blob/main/specs/001-importacao-fila/spec.md). Specs dos fluxos 2 e 3 pendentes |
 | Requisitos e histórias de usuário | Fluxo 1: [`../specs/001-importacao-fila/spec.md`](https://github.com/heliocostadev/sigepas/blob/main/specs/001-importacao-fila/spec.md). Fluxos 2 e 3: pendentes |
 | C4 | [`arquitetura/README.md`](arquitetura) |
